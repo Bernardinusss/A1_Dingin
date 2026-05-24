@@ -1,0 +1,1108 @@
+* {
+    /* RESET & FULL HEIGHT LAYOUT */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    z-index: 1000;
+}
+
+.container {
+    display: flex;
+    height: calc(100vh - 64px);
+    margin-top: 64px;
+}
+
+#map {
+    flex: 1;
+    height: 100% !important;
+}
+
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        /* ================= HEADER ================= */
+
+.topbar{
+    width:100%;
+    height:64px;
+    background:#6c6948;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 40px 0 14px;
+    position:fixed;
+    top:0;
+    z-index:9999;
+}
+
+.topbar-left{
+    display:flex;
+    align-items:center;
+}
+
+.title{
+    color:white;
+    font-size:18px;
+    font-weight:700;
+    letter-spacing:0.3px;
+}
+
+.subtitle{
+    color:white;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:1px;
+    margin-right : 20px;
+}
+
+/* ================= CONTAINER ================= */
+
+.container{
+    display:flex;
+    margin-top:64px;
+    height:calc(100vh - 64px);
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    width:380px;
+    background:#f5f5f3;
+    border-right:1px solid #ddd;
+    overflow-y:auto;
+    position:relative;
+    padding:26px;
+    padding-bottom:90px;
+}
+
+/* SEARCH TITLE */
+
+.section-title{
+    font-size:16px;
+    font-weight:700;
+    color:#625f45;
+    letter-spacing:2px;
+    margin-bottom:22px;
+}
+
+
+/* ================= LAYER BOX ================= */
+
+.layer-box{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:22px;
+
+    margin-bottom:28px;
+
+    border:1px solid #e5e5e5;
+
+    box-shadow:0 3px 10px rgba(0,0,0,0.06);
+}
+
+/* ITEM */
+
+.layer-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:18px;
+
+    font-size:16px;
+
+    color:#4d4d4d;
+
+    cursor:pointer;
+
+    font-weight:500;
+}
+
+.layer-item:last-child{
+
+    margin-bottom:0;
+}
+
+/* CHECKBOX */
+
+.layer-item input[type="checkbox"]{
+
+    width:20px;
+    height:20px;
+
+    accent-color:#6c6948;
+
+    cursor:pointer;
+}
+
+/* GROUP TITLE */
+
+.legend-group-title{
+
+    font-size:13px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    color:#625f45;
+
+    margin-bottom:20px;
+}
+
+/* ================= CARD ================= */
+
+.card{
+    background:#f7f7f5;
+    border:1px solid #d8d8d8;
+    border-radius:18px;
+    padding:22px;
+}
+
+.card-title{
+    font-size:15px;
+    font-weight:700;
+    color:#625f45;
+    margin-bottom:10px;
+}
+
+.card-subtitle{
+    font-size:11px;
+    color:#8d8d8d;
+    margin-bottom:24px;
+    font-weight:500;
+}
+
+/* ================= LEGEND ================= */
+
+.legend-title{
+    font-size:13px;
+    font-weight:700;
+    color:#5e5a42;
+    margin-bottom:18px;
+    letter-spacing:1px;
+}
+
+.divider{
+    border-top:1px solid #ddd;
+    margin-bottom:22px;
+}
+
+.legend-item{
+    display:flex;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.legend-color{
+    width:22px;
+    height:22px;
+    border-radius:5px;
+    margin-right:14px;
+    border:1px solid rgba(0,0,0,0.08);
+}
+
+.legend-text{
+    font-size:14px;
+    color:#4d4d4d;
+    font-weight:500;
+}
+
+/* ================= FIXED FOOTER ================= */
+
+.footer-fixed{
+    position:fixed;
+    left:0;
+    bottom:0;
+    width:380px;
+    height:76px;
+    background:#f5f5f3;
+    border-top:1px solid #ddd;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#b2ac91;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:1px;
+    z-index:999;
+}
+
+/* ================= MAP ================= */
+
+#map{
+    flex:1;
+    height:100%;
+}
+
+/* ================= LAYER CONTROL ================= */
+
+.leaflet-control-layers{
+    border:none !important;
+    border-radius:14px !important;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15) !important;
+    font-family:'Poppins', sans-serif;
+}
+
+.leaflet-control-layers-toggle{
+    width:42px !important;
+    height:42px !important;
+}
+
+.leaflet-control-layers-expanded{
+    padding:14px !important;
+    background:white !important;
+    min-width:220px;
+}
+
+.leaflet-control-layers label{
+    margin-bottom:8px;
+    font-size:13px;
+}
+
+/* ================= MEASURE CONTROL ================= */
+
+.leaflet-control-measure{
+    border:none !important;
+    border-radius:14px !important;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15) !important;
+}
+
+.leaflet-control-measure-toggle{
+    width:42px !important;
+    height:42px !important;
+    background-size:18px 18px !important;
+}
+
+.leaflet-control-measure,
+.leaflet-control-measure-interaction{
+    font-family:'Poppins', sans-serif !important;
+}
+
+.leaflet-measure-contents{
+    padding:12px !important;
+    border-radius:14px !important;
+}
+
+.leaflet-control-measure h3{
+    font-size:14px !important;
+    margin-bottom:10px !important;
+    color:#6c6948 !important;
+}
+
+.leaflet-control-measure p{
+    font-size:12px !important;
+}
+
+/* ================= FIX MEASURE CURSOR ================= */
+
+.leaflet-measure-enabled{
+    cursor:crosshair !important;
+}
+
+.leaflet-measure-enabled .leaflet-interactive{
+    cursor:crosshair !important;
+}
+
+.leaflet-measure-enabled .leaflet-container{
+    cursor:crosshair !important;
+}
+
+
+/* ================= DISCLAIMER ================= */
+
+#disclaimerOverlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.35);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+    backdrop-filter:blur(2px);
+}
+
+.disclaimer-box{
+    width:440px;
+    max-width:90%;
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+    animation:popupFade 0.3s ease;
+}
+
+.disclaimer-header{
+    padding:18px 22px;
+    font-size:24px;
+    font-weight:700;
+    color:#6c6948;
+    border-bottom:1px solid #ddd;
+    justify-content:center;
+}
+
+.disclaimer-content{
+    padding:22px;
+    max-height:420px;
+    overflow-y:auto;
+    font-size:15px;
+    line-height:1.8;
+    color:#444;
+}
+
+.disclaimer-footer{
+    padding:18px 22px;
+    display:flex;
+    justify-content:flex-end;
+    background:white;
+}
+
+#agreeBtn{
+    background:#6c6948;
+    color:white;
+    border:none;
+    border-radius:10px;
+    padding:12px 26px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#agreeBtn:hover{
+    background:#00446b;
+}
+
+@keyframes popupFade{
+    from{
+        transform:scale(0.9);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+/* ================= FIX DISCLAIMER ================= */
+
+#disclaimerOverlay{
+    position:fixed !important;
+    inset:0 !important;
+
+    z-index:99999999 !important;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    pointer-events:auto !important;
+}
+
+.disclaimer-box{
+    position:relative;
+    z-index:100000000 !important;
+
+    pointer-events:auto !important;
+}
+
+/* Leaflet harus di bawah popup */
+
+.leaflet-top,
+.leaflet-bottom,
+.leaflet-pane,
+.leaflet-control{
+    z-index:1 !important;
+}
+
+/* ================= LANDING PAGE ================= */
+
+#landingPage{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100vh;
+
+    z-index:999999999;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f4b33 0%,
+            #6c6948 40%,
+            #8b8661 100%
+        );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+}
+
+/* OVERLAY */
+
+.landing-overlay{
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    backdrop-filter:blur(2px);
+}
+
+/* CONTENT */
+
+.landing-content{
+
+    text-align:center;
+
+    color:white;
+
+    max-width:700px;
+
+    padding:40px;
+
+    animation:fadeLanding 1s ease;
+}
+
+.landing-subtitle{
+
+    font-size:18px;
+
+    letter-spacing:4px;
+
+    margin-bottom:16px;
+
+    font-weight:500;
+}
+
+.landing-title{
+
+    font-size:72px;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+
+    line-height:1.1;
+}
+
+.landing-description{
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    margin-bottom:36px;
+
+    color:rgba(255,255,255,0.9);
+}
+
+/* BUTTON */
+
+#enterWebgis{
+
+    background:#6c6948;
+
+    color:white;
+
+    border:none;
+
+    padding:16px 42px;
+
+    border-radius:40px;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+#enterWebgis:hover{
+
+    background:white;
+
+    color:#6c6948;
+
+    transform:translateY(-2px);
+}
+
+/* ANIMATION */
+
+@keyframes fadeLanding{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================= LOGIN PAGE ================= */
+
+#landingPage{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100vh;
+
+    z-index:999999999;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f4b33 0%,
+            #6c6948 40%,
+            #8b8661 100%
+        );
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+}
+
+/* ================= LANDING TEXT ================= */
+
+.landing-text{
+
+    text-align:center;
+
+    color:white;
+
+    max-width:700px;
+
+    margin-bottom:40px;
+
+    animation:fadeLogin 0.6s ease;
+}
+
+/* SUBTITLE */
+
+.login-subtitle{
+
+    font-size:16px;
+
+    letter-spacing:5px;
+
+    margin-bottom:18px;
+
+    font-weight:600;
+
+    opacity:0.9;
+
+    color:white !important;
+}
+
+/* TITLE */
+
+.login-title{
+
+    font-size:96px;
+
+    font-weight:700;
+
+    line-height:1.1;
+
+    margin-bottom:28px;
+
+    color:white !important;
+
+    letter-spacing:2px;
+}
+
+/* DESCRIPTION */
+
+.login-description{
+
+    font-size:18px;
+
+    line-height:1.9;
+
+    color:rgba(255,255,255,0.92);
+}
+
+/* ================= LOGIN BOX ================= */
+
+.login-box{
+
+    width:500px;
+
+    max-width:92%;
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:40px;
+
+    box-shadow:0 12px 34px rgba(0,0,0,0.25);
+
+    animation:fadeLogin 0.6s ease;
+}
+
+/* EMAIL LABEL */
+
+.email-label{
+
+    font-size:15px;
+
+    font-weight:600;
+
+    color:#555;
+
+    margin-bottom:14px;
+}
+/* BOX */
+
+.login-box{
+
+    width:520px;
+
+    max-width:92%;
+
+    background:white;
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    box-shadow:0 12px 34px rgba(0,0,0,0.25);
+
+    animation:fadeLogin 0.6s ease;
+}
+
+/* TEXT */
+
+.login-subtitle{
+
+    color:#6c6948;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    letter-spacing:3px;
+
+    margin-bottom:12px;
+}
+
+.login-title{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    color:#444;
+
+    margin-bottom:14px;
+}
+
+.login-description{
+
+    color:#777;
+
+    font-size:15px;
+
+    line-height:1.7;
+
+    margin-bottom:28px;
+}
+
+/* INPUT */
+
+#emailInput{
+
+    width:100%;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    border:1px solid #ddd;
+
+    outline:none;
+
+    font-size:15px;
+
+    margin-bottom:10px;
+
+    transition:0.3s;
+}
+
+#emailInput:focus{
+
+    border-color:#6c6948;
+
+    box-shadow:0 0 0 3px rgba(108,105,72,0.15);
+}
+
+/* ERROR */
+
+#emailError{
+
+    display:none;
+
+    color:#d32f2f;
+
+    font-size:13px;
+
+    text-align:left;
+
+    margin-bottom:18px;
+}
+
+/* BUTTON */
+
+#enterWebgis{
+
+    width:100%;
+
+    background:#6c6948;
+
+    color:white;
+
+    border:none;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+#enterWebgis:hover{
+
+    background:#575437;
+}
+
+/* ANIMATION */
+
+@keyframes fadeLogin{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================= LOGIN HEADER ================= */
+
+.login-header{
+
+    padding:42px 42px 30px 42px;
+
+    text-align:center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6c6948,
+            #8b8661
+        );
+
+    color:white;
+}
+
+.login-subtitle{
+
+    font-size:15px;
+
+    font-weight:600;
+
+    letter-spacing:4px;
+
+    margin-bottom:16px;
+}
+
+.login-title{
+
+    font-size:52px;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+    line-height:1.1;
+}
+
+.login-description{
+
+    font-size:15px;
+
+    line-height:1.8;
+
+    color:rgba(255,255,255,0.9);
+}
+
+/* ================= EMAIL BOX ================= */
+
+.email-box{
+
+    padding:34px 42px 42px 42px;
+
+    background:white;
+}
+
+.email-label{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#555;
+
+    margin-bottom:14px;
+}
+
+/* INPUT */
+
+#emailInput{
+
+    width:100%;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    border:1px solid #ddd;
+
+    outline:none;
+
+    font-size:15px;
+
+    margin-bottom:10px;
+
+    transition:0.3s;
+}
+
+#emailInput:focus{
+
+    border-color:#6c6948;
+
+    box-shadow:0 0 0 3px rgba(108,105,72,0.15);
+}
+
+/* ERROR */
+
+#emailError{
+
+    display:none;
+
+    color:#d32f2f;
+
+    font-size:13px;
+
+    margin-bottom:18px;
+}
+
+/* BUTTON */
+
+#enterWebgis{
+
+    width:100%;
+
+    background:#6c6948;
+
+    color:white;
+
+    border:none;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+#enterWebgis:hover{
+
+    background:#575437;
+}
+
+/* ================= INFO DESA ================= */
+
+.info-desa{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+    margin-bottom:28px;
+}
+
+/* CARD */
+
+.info-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:16px;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+
+    border:1px solid #ececec;
+
+    transition:0.3s;
+}
+
+.info-card:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 18px rgba(0,0,0,0.12);
+}
+
+/* ICON */
+
+.info-icon{
+
+    width:52px;
+    height:52px;
+
+    border-radius:14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6c6948,
+            #8b8661
+        );
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    font-size:24px;
+
+    color:white;
+
+    flex-shrink:0;
+}
+
+/* CONTENT */
+
+.info-content{
+
+    flex:1;
+}
+
+.info-title{
+
+    font-size:13px;
+
+    color:#888;
+
+    margin-bottom:6px;
+
+    font-weight:500;
+}
+
+.info-value{
+
+    font-size:24px;
+
+    font-weight:700;
+
+    color:#444;
+}
+
+.custom-popup-beku {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+    border-radius: 8px !important;
+    border: none !important;
+}
+.custom-popup-beku .leaflet-popup-content-wrapper {
+    border-radius: 8px !important;
+    padding: 0 !important;
+}
+.custom-popup-beku .leaflet-popup-tip {
+    background: white;
+}

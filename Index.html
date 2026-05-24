@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi Pertanahan - Desa Beku</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-measure/dist/leaflet-measure.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="landingPage">
+    <div class="landing-text">
+        <div class="login-subtitle">SISTEM INFORMASI PERTANAHAN</div>
+        <div class="login-title">DESA BEKU</div>
+        <div class="login-description">
+            WebGIS Pertanahan untuk visualisasi status penguasaan lahan, 
+            informasi bidang tanah, dan layanan pemetaan interaktif.
+        </div>
+    </div>
+
+    <div class="login-box">
+        <div class="email-label">Masukkan Alamat Email</div>
+        <input type="email" id="emailInput" placeholder="contoh@email.com">
+        <div id="emailError">Email wajib diisi dengan benar.</div>
+        <button id="enterWebgis">MASUK WEBGIS</button>
+    </div>
+</div>
+
+<div id="disclaimerOverlay">
+    <div class="disclaimer-box">
+        <div class="disclaimer-header">PERHATIAN</div>
+        <div class="disclaimer-content">
+            Setiap informasi yang dikelola unit pengelola dan penyebarluasan data serta ditampilkan pada Web ini diberikan sebagaimana adanya dengan tetap memperhatikan ketentuan perlindungan informasi yang bersifat pribadi atau bersifat rahasia,
+            <b>
+                serta dengan pengertian bahwa unit pengelola dan penyebarluasan data tidak bertanggung jawab atau menjamin ketepatan waktu, keakuratan, atau kelengkapan informasi tersebut.
+            </b>
+            Apabila pengguna menemukan ketidaksesuaian informasi terkait letak, bentuk, posisi, serta informasi penjelasan lainnya maka pengguna dapat melakukan klarifikasi kepada unit produksi terkait data dan informasi.
+        </div>
+        <div class="disclaimer-footer">
+            <button id="agreeBtn">Saya Setuju</button>
+        </div>
+    </div>
+</div>
+
+<div class="topbar">
+    <div class="topbar-left">
+        <div class="title">SISTEM INFORMASI PERTANAHAN - DESA BEKU</div>
+    </div>
+    <div class="subtitle">PERENCANAAN TATA RUANG DAN PERTANAHAN</div>
+</div>
+
+<div class="container">
+    <div class="sidebar">
+        <div class="section-title">🗺 PILIH LAYER</div>
+
+        <div class="layer-box">
+            <label class="layer-item">
+                <input type="checkbox" id="chkBeku">
+                <span>Status Hak Milik</span>
+            </label>
+            <label class="layer-item">
+                <input type="checkbox" id="chkPola">
+                <span>Pola Ruang</span>
+            </label>
+        </div>
+
+        <div class="card">
+            <div class="card-title">🗂 VISUALISASI PETA</div>
+            <div class="card-subtitle">STATUS PENGUASAAN LAHAN DI DESA BEKU</div>
+
+            <div class="section-title" style="font-size:12px; margin-bottom:20px;">LEGENDA PETA</div>
+            <div class="divider"></div>
+
+            <div id="legendBeku" class="legend-content">
+                <div class="legend-group-title">STATUS HAK MILIK</div>
+                <div class="legend-item"><div class="legend-color" style="background:#2d57c7;"></div><div class="legend-text">Hak Guna Bangunan</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#f0a000;"></div><div class="legend-text">Hak Milik</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#24b34b;"></div><div class="legend-text">Hak Pakai</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#8dc000;"></div><div class="legend-text">Hak Wakaf</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#a3a3a3; border:1px solid #aaa;"></div><div class="legend-text">Kosong / Lainnya</div></div>
+                <div class="divider"></div>
+            </div>
+
+            <div id="legendPola" class="legend-content">
+                <div class="legend-group-title">POLA RUANG</div>
+                <div class="legend-item"><div class="legend-color" style="background:#8cc5e8;"></div><div class="legend-text">Badan Air</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#ff0000;"></div><div class="legend-text">Badan Jalan</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#c7e86f;"></div><div class="legend-text">Hortikultura</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#8b0000;"></div><div class="legend-text">Kawasan Peruntukan Industri</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#00ff00;"></div><div class="legend-text">Pemakaman</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#f4a6b7;"></div><div class="legend-text">Perdagangan dan Jasa Skala SWP</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#00c878;"></div><div class="legend-text">Perlindungan Setempat</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#ffe14d;"></div><div class="legend-text">Perumahan Kepadatan Rendah</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#f5ef75;"></div><div class="legend-text">Perumahan Kepadatan Sangat Rendah</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#f7c600;"></div><div class="legend-text">Perumahan Kepadatan Sedang</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#9440e8;"></div><div class="legend-text">SPU Skala Kelurahan</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#7d008c;"></div><div class="legend-text">SPU Skala Kota</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#d46eff;"></div><div class="legend-text">SPU Skala RW</div></div>
+                <div class="legend-item"><div class="legend-color" style="background:#b8f000;"></div><div class="legend-text">Tanaman Pangan</div></div>
+            </div>
+        </div>
+
+        <div class="footer-fixed">KELOMPOK A1</div>
+    </div>
+
+    <div id="map"></div>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet-measure/dist/leaflet-measure.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.8.0/proj4.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4leaflet/1.0.1/proj4leaflet.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
